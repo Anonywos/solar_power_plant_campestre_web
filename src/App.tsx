@@ -6,7 +6,7 @@ import Button from "./components/button";
 import Icon from "./components/icon";
 import PigIcon from './assets/piggy-bank.svg?react';
 import LeafIcon from './assets/leaf.svg?react';
-import WindRoseIcon from './assets/compass-rose.svg?react';
+import PiauiIcon from './assets/piaui.svg?react';
 // import ArrowIcon from './assets/arrow-down.svg?react';
 import logo from './assets/logo.svg?react'
 import powerImage from './assets/images/foto_cut.jpg'
@@ -153,7 +153,7 @@ function App() {
           <Text variant="body-sm-semibold" className="text-center">Energia limpa e renovável</Text>
         </div>
         <div className="flex min-h-24 flex-col items-center justify-center gap-2.5 sm:min-h-0 lg:h-full lg:max-w-33">
-          <Icon svg={WindRoseIcon} className="size-10 fill-white lg:size-12" />
+          <Icon svg={PiauiIcon} className="size-10 lg:size-12" />
           <Text variant="body-sm-semibold" className="text-center">Disponível para todo o Piauí</Text>
         </div>
       </div>
@@ -161,7 +161,7 @@ function App() {
         <div className="flex w-full max-w-116 flex-col items-start justify-center gap-5 lg:h-full">
           <Text variant="body-4xl-semibold" color="blue" className="text-2xl lg:text-4xl">Sobre nós</Text>
           <Text variant="body-2xl-medium" color="gray" className="text-base sm:text-lg lg:text-2xl">
-            Somos uma mini usina solar localizada em São João da Serra no Piauí. Fornecemos créditos de energia de maneira limpa e sustentável, ajudando você a economizar até 30% no valor da tarifa da sua conta de energia.
+            Somos uma mini usina solar, criada em 2018 no município de São João da Serra Piauí e com capacidade de 75 KVW. Fornecemos créditos de energia de maneira limpa e sustentável, ajudando você a economizar até 30% no valor da tarifa da sua conta de energia.
           </Text>
         </div>
         <video 
