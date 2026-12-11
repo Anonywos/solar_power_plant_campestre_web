@@ -56,7 +56,7 @@ function App() {
     const cosipNumber = Number(cosip.replace(',', '.'))
     const flagNumber = Number(flag.replace(',', '.'))
     const tariffNumber = Number(tariff.replace(',', '.'))
-    const powerTariff = consumptionNumber > 500 ? 0.94669 : 0.951489
+    const powerTariff = consumptionNumber > 600 ? (1 - 0.225 - 0.0065 - 0.03 - 0.0385) : (1 - 0.225 - 0.0065 - 0.03)
     const results:number[] = []
 
     //Check if can submit
@@ -75,13 +75,16 @@ function App() {
     results[0] = withoutBenefit
 
     //With benefit
-    const withBenefit = supplyNumber*tariffNumber+flagNumber+cosipNumber+((consumptionNumber-supplyNumber)*powerTariff)
+    const withBenefit = supplyNumber*tariffNumber+flagNumber+cosipNumber+((consumptionNumber-supplyNumber)*(tariffNumber*powerTariff))
     results[1] = withBenefit
 
     //Economy
     const savedMoney = withoutBenefit-withBenefit
     results[2] = savedMoney
     results[3] = savedMoney*12
+
+    const tariffGain = savedMoney/(withoutBenefit-cosipNumber-tariffNumber*supplyNumber)
+    results[4] = tariffGain
 
     setSimulationValues(results)
     setWasCalculated(true)
@@ -223,6 +226,10 @@ function App() {
                 <div className="flex w-full min-w-0 flex-col items-center justify-center gap-2.5 lg:max-w-35">
                   <Text variant="body-base-semibold" color="blue" className="min-h-15 h-auto px-2 text-center content-center lg:h-15">Valor com benefício</Text>
                   <Button variant="secondary" size="sm">{simulationValues[1].toFixed(2)}</Button>
+                </div>
+                <div className="flex w-full min-w-0 flex-col items-center justify-center gap-2.5 lg:max-w-35">
+                  <Text variant="body-base-semibold" color="blue" className="min-h-15 h-auto px-2 text-center content-center lg:h-15">Ganho na tarifa</Text>
+                  <Button variant="secondary" size="sm">{(simulationValues[4]*100).toFixed(2)}%</Button>
                 </div>
                 <div className="flex w-full min-w-0 flex-col items-center justify-center gap-2.5 lg:max-w-35">
                   <Text variant="body-base-semibold" color="blue" className="min-h-15 h-auto px-2 text-center content-center lg:h-15">Economia mensal</Text>
